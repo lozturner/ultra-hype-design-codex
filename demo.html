@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultra-Hype Design Codex Demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lozturner/ultra-hype-design-codex@main/dist/hype.css">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: #f3f4f6;
+      padding: 2rem;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .demo-section-title {
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.15em;
+      font-size: 0.75rem;
+      color: #4b5563;
+    }
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .thermo-wrapper {
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+    .thermo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="hype-title-arc animate-arc">Ultra-Hype Codex</h1>
+  <p class="hype-sub-label" style="margin-bottom: 2rem;">Neo-brutalist, high-impact UI toolkit</p>
+
+  <div class="demo-grid">
+    <div class="demo-stack">
+      <div class="demo-section-title">Hero card & button</div>
+      <div class="hype-card">
+        <p class="hype-sub-label" style="margin-bottom: 0.75rem;">Main hero card</p>
+        <p style="margin-bottom: 1rem; font-weight: 600;">
+          This card uses thick borders, hard shadows, and loud typography to punch through the screen.
+        </p>
+        <button class="hype-button">Engage Hype Mode</button>
+      </div>
+    </div>
+
+    <div class="demo-stack">
+      <div class="demo-section-title">Panic / urgent state</div>
+      <div class="hype-box-panic">
+        <div style="padding: 1rem;">
+          <p class="hype-sub-label" style="color: #fff; margin-bottom: 0.5rem;">System alert</p>
+          <p style="font-weight: 800; text-transform: uppercase; margin: 0;">
+            Hype levels critical. Take immediate action.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-stack">
+      <div class="demo-section-title">Hype slider</div>
+      <div class="hype-card">
+        <div class="hype-box-sm" style="margin-bottom: 1rem; display: inline-block;">Hype intensity</div>
+        <input type="range" class="hype-slider" min="0" max="100" value="60" id="hypeRange" />
+      </div>
+    </div>
+
+    <div class="demo-stack">
+      <div class="demo-section-title">Thermometer widget</div>
+      <div class="hype-card">
+        <div class="thermo-wrapper">
+          <div class="thermometer-gauge">
+            <div class="thermometer-fill" id="thermoFill" style="height: 60%;"></div>
+          </div>
+          <div class="thermo-controls">
+            <div class="hype-box-sm">Visual hype meter</div>
+            <p style="margin: 0; font-size: 0.875rem;">
+              Drag the slider to push the fill higher and crank the hype.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple wiring: slider controls thermometer fill
+    const hypeRange = document.getElementById('hypeRange');
+    const thermoFill = document.getElementById('thermoFill');
+
+    if (hypeRange && thermoFill) {
+      hypeRange.addEventListener('input', () => {
+        const value = Number(hypeRange.value || 0);
+        thermoFill.style.height = value + '%';
+      });
+    }
+  </script>
+</body>
+</html>
